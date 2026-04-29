@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regex Explainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>regex explainer</h1>
+      <p>paste a regular expression — get plain English</p>
+    </header>
+
+    <section class="input-section">
+      <div class="regex-box">
+        <span class="delim">/</span>
+        <input id="pattern" type="text" placeholder="[a-z]+" autocomplete="off" spellcheck="false">
+        <span class="delim">/</span>
+        <input id="flags" type="text" placeholder="flags" maxlength="8" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="examples">
+        <span>try:</span>
+        <button class="eg" data-p="^\d{3}-\d{2}-\d{4}$">SSN</button>
+        <button class="eg" data-p="^[\w.+\-]+@[\w\-]+\.[a-zA-Z]{2,}$" data-f="i">email</button>
+        <button class="eg" data-p="https?://[\w.\-]+(?:/[\w.\-/?#%&=]*)?" >URL</button>
+        <button class="eg" data-p="(?<=\$)\d+(?:\.\d{2})?">price</button>
+        <button class="eg" data-p="^(?=.*[A-Z])(?=.*\d).{8,}$">password</button>
+      </div>
+    </section>
+
+    <div id="error-box" class="error-box hidden"></div>
+
+    <section id="output" class="output hidden">
+      <div class="visual-regex">
+        <span class="delim">/</span><span id="visual-pattern"></span><span class="delim">/</span><span id="visual-flags"></span>
+      </div>
+
+      <table class="breakdown">
+        <tbody id="breakdown-body"></tbody>
+      </table>
+
+      <div class="summary-box">
+        <span class="summary-label">plain english</span>
+        <p id="summary-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
